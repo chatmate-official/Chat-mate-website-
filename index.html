@@ -310,7 +310,7 @@
     /* HERO SECTION */
     .hero {
       position: relative;
-      padding: 56px 0 60px;
+      padding: 28px 0 60px;
     }
 
     .hero-layout {
@@ -1195,6 +1195,54 @@
       color: #FF2B79;
     }
 
+    /* USER SPARK PROMO BANNER */
+    .header-promo-wrap {
+      margin: 24px 0 12px;
+    }
+
+    .spark-promo-wrap {
+      margin: 0 0 36px;
+    }
+
+    .spark-promo-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 1200 / 576;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 43, 121, 0.22);
+      box-shadow: 0 24px 55px -16px rgba(255, 43, 121, 0.22), 0 10px 30px -12px rgba(15, 23, 42, 0.14);
+      background: #4A0538;
+      text-decoration: none;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+    }
+
+    .spark-promo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 68px -15px rgba(255, 43, 121, 0.32);
+    }
+
+    .spark-promo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.03);
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .spark-promo-card:hover img {
+      transform: scale(1.06);
+    }
+
+    @media (max-width: 600px) {
+      .spark-promo-card {
+        border-radius: 22px;
+      }
+    }
+
     /* ROMANTIC MOMENTS CINEMATIC SHOWCASE */
     .romantic-showcase-wrap {
       margin: 10px 0 42px;
@@ -1919,6 +1967,18 @@
 
   <main class="wrap">
     
+    <!-- TOP HEADER PROMO BANNER -->
+    <section class="header-promo-wrap">
+      <a href="https://huggingface.co/Chatmate001/Chatapp/resolve/main/ChatMate-Release.apk?download=true" 
+         download="ChatMate-Release.apk"
+         rel="noopener noreferrer"
+         onclick="handleDownloadEvent(event)"
+         class="spark-promo-card"
+         aria-label="ChatMate Find your real spark - Get Started">
+        <img src="src/assets/images/header_banner.jpg" alt="ChatMate - Find your real spark">
+      </a>
+    </section>
+
     <!-- HERO SECTION -->
     <section class="hero" id="home">
       <div class="hero-layout">
@@ -2436,6 +2496,18 @@
       </div>
     </section>
 
+    <!-- CHATMATESPARK PROMO BANNER -->
+    <section class="spark-promo-wrap">
+      <a href="https://huggingface.co/Chatmate001/Chatapp/resolve/main/ChatMate-Release.apk?download=true" 
+         download="ChatMate-Release.apk"
+         rel="noopener noreferrer"
+         onclick="handleDownloadEvent(event)"
+         class="spark-promo-card"
+         aria-label="ChatMate Find your real spark - Get Started">
+        <img src="src/assets/images/romantic_spark_banner.jpg" alt="ChatMate - Find your real spark">
+      </a>
+    </section>
+
     <!-- ROMANTIC MOMENTS CINEMATIC SHOWCASE -->
     <section class="romantic-showcase-wrap">
       <a href="https://huggingface.co/Chatmate001/Chatapp/resolve/main/ChatMate-Release.apk?download=true" 
@@ -2753,7 +2825,7 @@
     let toastTimer = null;
 
     function animateButtonState(el) {
-      if (!el || el.classList.contains('videocall-card')) return;
+      if (!el || el.classList.contains('videocall-card') || el.classList.contains('spark-promo-card') || el.classList.contains('romantic-showcase-card')) return;
       if (el.dataset.originalHtml === undefined) {
         el.dataset.originalHtml = el.innerHTML;
       }
